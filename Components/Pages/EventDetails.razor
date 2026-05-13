@@ -36,6 +36,24 @@ else
         </a>
 
     </div>
+    
+    <div class="d-flex gap-2 mt-4">
+
+        <a class="btn btn-success"
+        href="/register/@eventItem.Id">
+
+            Registrarse
+
+        </a>
+
+        <a class="btn btn-outline-primary"
+        href="/attendance/@eventItem.Id">
+
+            Ver asistentes
+
+        </a>
+
+    </div>
 }
 
 @code {
@@ -47,6 +65,13 @@ else
 
     protected override void OnInitialized()
     {
-        eventItem = EventService.GetEventById(Id);
+        try
+        {
+            eventItem = EventService.GetEventById(Id);
+        }
+        catch (Exception)
+        {
+            eventItem = null;
+        }
     }
 }

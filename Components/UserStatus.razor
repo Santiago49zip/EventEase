@@ -1,0 +1,13 @@
+@using EventEase.State
+
+@inject UserSessionService UserSession
+
+@if (UserSession.IsLoggedIn)
+{
+    <div class="alert alert-info">
+
+        Usuario:
+        <strong>@UserSession.UserName</strong>
+
+    </div>
+}

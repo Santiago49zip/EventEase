@@ -1,0 +1,70 @@
+@page "/attendance/{Id:int}"
+
+@using EventEase.Models
+@using EventEase.Services
+
+@inject AttendanceService AttendanceService
+
+<a class="btn btn-outline-secondary mt-3"
+   href="/events">
+
+    Volver a Eventos
+
+</a>
+
+<h1>Asistencia</h1>
+<h4 class="mb-3">
+    Total asistentes: @records.Count
+</h4>
+
+@if (records.Count == 0)
+{
+    <p>No hay asistentes registrados.</p>
+}
+else
+{
+    <table class="table">
+
+        <thead>
+
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Fecha</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in records)
+            {
+                <tr>
+
+                    <td>@item.UserName</td>
+
+                    <td>@item.Email</td>
+
+                    <td>@item.RegisteredAt</td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private List<AttendanceRecord> records = [];
+
+    protected override void OnInitialized()
+    {
+        records =
+            AttendanceService.GetAttendanceByEvent(Id);
+    }
+}

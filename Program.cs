@@ -1,31 +1,90 @@
 using EventEase.Components;
 using EventEase.Services;
+using EventEase.State;
 
 var builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddScoped<EventService>();
+// =============================
+// SERVICES
+// =============================
 
-// Add services to the container.
+// Sesión por usuario
+builder.Services.AddScoped<UserSessionService>();
+
+// Datos compartidos globalmente
+builder.Services.AddSingleton<AttendanceService>();
+
+builder.Services.AddSingleton<EventService>();
+
+
+// =============================
+// LOGGING
+// =============================
+
+builder.Logging.ClearProviders();
+
+builder.Logging.AddConsole();
+
+
+// =============================
+// BLAZOR SERVICES
+// =============================
+
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+
+// =============================
+// BUILD APP
+// =============================
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
+// =============================
+// ERROR HANDLING
+// =============================
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseExceptionHandler("/Error",
+        createScopeForErrors: true);
+
     app.UseHsts();
 }
-app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+
+
+// =============================
+// STATUS CODES
+// =============================
+
+app.UseStatusCodePagesWithReExecute(
+    "/not-found",
+    createScopeForStatusCodePages: true);
+
+
+// =============================
+// MIDDLEWARE
+// =============================
+
 app.UseHttpsRedirection();
 
 app.UseAntiforgery();
 
+
+// =============================
+// STATIC FILES + COMPONENTS
+// =============================
+
 app.MapStaticAssets();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+
+// =============================
+// RUN APP
+// =============================
 
 app.Run();

@@ -1,4 +1,7 @@
-<div class="card m-3 p-3 shadow-sm">
+@using EventEase.Models
+
+<div class="card m-3 p-3 shadow-sm"
+     @key="EventItem.Id">
 
     <h3>@EventItem.Name</h3>
 
@@ -12,15 +15,29 @@
         @EventItem.Location
     </p>
 
-    <a class="btn btn-primary"
-       href="/eventdetails/@EventItem.Id">
-        Ver detalles
-    </a>
+    <div class="d-flex gap-2 mt-3">
+
+        <a class="btn btn-primary"
+           href="/eventdetails/@EventItem.Id">
+
+            Ver detalles
+
+        </a>
+
+        <a class="btn btn-secondary"
+           href="/attendance/@EventItem.Id">
+
+            Ver asistentes
+
+        </a>
+
+    </div>
 
 </div>
 
 @code {
 
     [Parameter]
-    public EventEase.Models.Event EventItem { get; set; } = default!;
+    public Event EventItem { get; set; } = default!;
+
 }
