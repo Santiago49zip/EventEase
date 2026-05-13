@@ -1,0 +1,26 @@
+<div class="card m-3 p-3 shadow-sm">
+
+    <h3>@EventItem.Name</h3>
+
+    <p>
+        <strong>Fecha:</strong>
+        @EventItem.Date.ToShortDateString()
+    </p>
+
+    <p>
+        <strong>Ubicación:</strong>
+        @EventItem.Location
+    </p>
+
+    <a class="btn btn-primary"
+       href="/eventdetails/@EventItem.Id">
+        Ver detalles
+    </a>
+
+</div>
+
+@code {
+
+    [Parameter]
+    public EventEase.Models.Event EventItem { get; set; } = default!;
+}

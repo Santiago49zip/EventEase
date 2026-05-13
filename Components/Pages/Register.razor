@@ -1,0 +1,27 @@
+@page "/register/{Id:int}"
+
+<h1>Registro al Evento</h1>
+
+<p>
+    Te estás registrando al evento con ID: @Id
+</p>
+
+<div class="mt-3">
+
+    <input class="form-control mb-2"
+           placeholder="Nombre" />
+
+    <input class="form-control mb-2"
+           placeholder="Correo electrónico" />
+
+    <button class="btn btn-primary">
+        Confirmar Registro
+    </button>
+
+</div>
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+}

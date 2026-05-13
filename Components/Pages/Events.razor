@@ -1,0 +1,22 @@
+@page "/events"
+
+@using EventEase.Models
+@using EventEase.Components
+@inject EventEase.Services.EventService EventService
+
+<h1>Eventos</h1>
+
+@foreach (var ev in events)
+{
+    <EventCard EventItem="ev" />
+}
+
+@code {
+
+    private List<Event> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = EventService.GetEvents();
+    }
+}
